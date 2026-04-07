@@ -10,7 +10,7 @@ async function saveHtml(filename, htmlContent) {
     try {
         const outputDir = path.join(__dirname, '../../output');
 
-        // Buat folder output jika tidak ada
+        // make folder output if not exists
         if (!fs.existsSync(outputDir)) {
             fs.mkdirSync(outputDir, {
                 recursive: true
@@ -19,7 +19,6 @@ async function saveHtml(filename, htmlContent) {
 
         const filePath = path.join(outputDir, filename);
 
-        // Simpan file
         fs.writeFileSync(filePath, htmlContent, 'utf-8');
 
         return filePath;
@@ -29,7 +28,7 @@ async function saveHtml(filename, htmlContent) {
 }
 
 /**
- * Dapatkan list file di folder output
+ *  list file 
  * @returns {Promise<Array>} - Array nama file
  */
 async function getOutputFiles() {

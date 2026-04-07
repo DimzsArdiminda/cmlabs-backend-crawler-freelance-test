@@ -13,7 +13,7 @@ Accept: application/json
 Content-Type: application/json
 
 {
-  "url": "{{cmlabs}}"
+  "url": "{{free}}"
 }
 
 ###  List Files

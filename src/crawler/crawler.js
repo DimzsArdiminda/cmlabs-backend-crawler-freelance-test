@@ -35,13 +35,10 @@ async function crawlWebsite(url) {
  * @returns {string} - Nama file
  */
 function generateFilename(url) {
-    // Hapus protocol
+    // Hapus protocol || Hapus trailing slash || Ganti karakter tidak valid || Tambah timestamp untuk unique filename
     let filename = url.replace(/^https?:\/\//, '');
-    // Hapus trailing slash
     filename = filename.replace(/\/$/, '');
-    // Ganti karakter tidak valid
     filename = filename.replace(/[^a-zA-Z0-9.-]/g, '_');
-    // Tambah timestamp untuk unique filename
     const timestamp = Date.now();
     return `${filename}_${timestamp}.html`;
 }
