@@ -1,0 +1,86 @@
+# Website Crawler Backend
+
+API Backend untuk crawling website dan menyimpan hasilnya dalam format HTML.
+
+## Instalasi
+
+```bash
+npm install
+```
+
+## Cara Menjalankan
+
+```bash
+# Development
+npm run dev
+
+# Production
+npm start
+```
+
+Server akan berjalan di `http://localhost:3000`
+
+## API Endpoints
+
+### 1. Crawl Website
+
+**POST** `/api/crawl`
+
+Request body:
+
+```json
+{
+  "url": "https://camlabs.com"
+}
+```
+
+Response:
+
+```json
+{
+  "success": true,
+  "message": "Website berhasil di-crawl dan disimpan",
+  "filename": "camlabs.com_1699564800000.html",
+  "url": "https://camlabs.com"
+}
+```
+
+### 2. List File yang Sudah Disimpan
+
+**GET** `/api/files`
+
+Response:
+
+```json
+{
+  "success": true,
+  "files": ["camlabs.com_1699564800000.html", "example.com_1699564900000.html"],
+  "count": 2
+}
+```
+
+### 3. Download File HTML
+
+**GET** `/api/download/:filename`
+
+Contoh:
+
+```
+GET /api/download/camlabs.com_1699564800000.html
+```
+
+Akan mendownload file HTML yang sudah disimpan.
+
+## Fitur
+
+- ✅ Crawling website dari URL
+- ✅ Menyimpan hasil crawl dalam format HTML
+- ✅ Download file HTML
+- ✅ List file yang sudah disimpan
+- ✅ Validasi URL otomatis
+- ✅ Unique filename dengan timestamp
+- ✅ Error handling yang baik
+
+## Testing
+
+Gunakan file `test.rest` untuk testing API atau tools seperti Postman.

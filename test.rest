@@ -1,0 +1,22 @@
+
+### Variables
+@baseUrl = http://localhost:3000
+@cmlabs = https://cmlabs.co 
+@sqence = https://sequence.day
+@free = https://ardiminda.vercel.app
+### 
+GET {{baseUrl}}/
+
+###
+POST {{baseUrl}}/api/crawl
+Accept: application/json
+Content-Type: application/json
+
+{
+  "url": "{{cmlabs}}"
+}
+
+###  List Files
+GET {{baseUrl}}/api/files
+### Download File HTML
+GET {{baseUrl}}/api/download/cmlabs.co_1775569929001.html
