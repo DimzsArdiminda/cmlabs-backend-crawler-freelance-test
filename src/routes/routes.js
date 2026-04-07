@@ -14,9 +14,7 @@ const {
 
 router.post('/crawl', async (req, res) => {
     try {
-        const {
-            url
-        } = req.body;
+        const { url } = req.body;
 
         if (!url) {
             return res.status(400).json({
@@ -69,7 +67,6 @@ router.get('/download/:filename', (req, res) => {
         } = req.params;
         const filePath = path.join(__dirname, '../../output', filename);
 
-        // Validasi filename (prevent directory traversal)
         if (!filename.endsWith('.html') || filename.includes('..') || filename.includes('/')) {
             return res.status(400).json({
                 success: false,
@@ -77,7 +74,6 @@ router.get('/download/:filename', (req, res) => {
             });
         }
 
-        // Periksa apakah file ada
         if (!fs.existsSync(filePath)) {
             return res.status(404).json({
                 success: false,
